@@ -43,7 +43,7 @@ db.historial_scraping.insertOne({
 });
 -------------------------------------------------------------------------
 db.createCollection("estadisticas_mercado");
-db.propiedades.aggregate([
+db.Propiedades.aggregate([
 {
     $group: {
         _id: "$provincia",
@@ -91,7 +91,7 @@ db.propiedades.aggregate([
 ]);
 -------------------------------------------------------------------------
 db.createCollection("tendencias_precio");
-db.properties.aggregate([
+db.Propiedades.aggregate([
 {
     $addFields: {
         fecha_convertida: {
