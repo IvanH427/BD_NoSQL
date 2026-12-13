@@ -1,54 +1,117 @@
-Abstract-El proyecto consiste en desarrollar una solución de análisis de datos utilizando información obtenida mediante técnicas de web scraping 
-desde un sitio web de bienes inmuebles enfocado en la venta de casas y apartamentos. 
-La primera etapa comprende la extracción automatizada de datos, su almacenamiento inicial en archivos CSV y la aplicación de procesos de limpieza y transformación 
-para garantizar su calidad. Posteriormente, los datos serán almacenados en una base de datos NoSQL utilizando MongoDB, 
-permitiendo gestionar información semiestructurada de manera eficiente. Una vez consolidada la base de datos, 
-se realizará un proceso de análisis y visualización de datos con el fin de identificar patrones, tendencias e información relevante del mercado inmobiliario. 
-Por último, se documentarán los resultados obtenidos y los insights generados a partir del análisis.  
-El mercado inmobiliario se caracteriza por su constante volumen de información disponible en plataformas digitales sobre ventas y alquileres de casas o apartamentos. No obstante, gran parte de esta información se encuentra dispersa y carece de un formato estructurado y unificado, lo que dificulta su aprovechamiento. 
+Introducción
+Abstract
 
- 
+El presente proyecto consiste en el desarrollo de una solución de análisis de datos utilizando información del mercado inmobiliario de Costa Rica, 
+específicamente anuncios de casas en venta publicados en la plataforma Encuentra24.
+El proyecto comprende diferentes etapas, comenzando con la extracción de información mediante técnicas de web scraping, seguida de procesos de exploración, limpieza y 
+transformación de datos utilizando Python. Posteriormente, la información procesada se almacena en una base de datos NoSQL mediante MongoDB, 
+permitiendo gestionar datos semiestructurados de manera eficiente.
+Una vez consolidada la base de datos, se desarrollan consultas y procesos de análisis orientados a identificar patrones, tendencias e información relevante 
+del mercado inmobiliario. Finalmente, se documentan los resultados obtenidos y los principales hallazgos derivados del análisis.
 
-El presente proyecto describe el desarrollo de una solución técnica integral de análisis de datos que aborda este reto. 
-En dicho proyecto abarcará la extracción automatizada de información en sitios web, pasando por una etapa de transición y limpieza, 
-utilizando archivos CSV, hasta la implementación de una arquitectura de almacenamiento en MongoDB la cual nos permitirá recolectar datos 
-y desplegarlos en una fase de visualización y análisis estadístico que facilite la identificación de tendencias,patrones de precios. 
-Colecciones: 
-propiedades  
-vendedores  
-ubicaciones  
-caracteristicas  
-amenidades  
-historial_scraping  
-estadisticas_mercado  
+1. Contexto del proyecto
+El mercado inmobiliario se caracteriza por disponer de un volumen considerable de información en plataformas digitales dedicadas a la venta y alquiler de propiedades. 
+Sin embargo, gran parte de esta información se encuentra dispersa y carece de un formato estructurado y unificado, lo que dificulta su aprovechamiento para realizar análisis.
+El presente proyecto aborda esta problemática mediante el desarrollo de una solución técnica integral que permite organizar, almacenar y 
+analizar información inmobiliaria utilizando tecnologías de procesamiento de datos y bases de datos NoSQL.
+Para ello, se trabajó con un conjunto de datos de 8 585 registros de propiedades en venta en Costa Rica, provenientes de la plataforma Encuentra24.
+La solución busca centralizar esta información en MongoDB y aprovechar sus mecanismos de consulta y agregación para obtener indicadores que faciliten 
+la identificación de tendencias, patrones de precios y características relevantes de las propiedades.
+
+2. Metodología del proyecto
+
+El desarrollo del proyecto se estructuró en diferentes etapas, siguiendo los objetivos establecidos para el curso de Bases de Datos NoSQL.
+
+1. Obtención de datos
+
+Se realizó la recopilación de información inmobiliaria mediante técnicas de web scraping, utilizando Python para obtener datos de anuncios de propiedades en venta.
+La información recopilada se almacenó inicialmente en archivos CSV, utilizados como fuente para las siguientes etapas del proyecto.
+
+2. Exploración y preparación de datos
+
+Se aplicó un análisis exploratorio de datos (EDA) con el propósito de comprender la estructura, distribución y calidad de la información recopilada.
+Durante esta etapa se realizaron diferentes procedimientos, entre ellos:
+
+Identificación y tratamiento de valores faltantes.
+Normalización de nombres de provincias.
+Identificación y revisión de precios atípicos.
+Transformación de amenidades en estructuras de tipo arreglo.
+Revisión de inconsistencias y eliminación de información innecesaria.
+
+Estos procedimientos permitieron preparar un conjunto de datos más consistente para su posterior almacenamiento y análisis.
+
+3. Modelado y almacenamiento en MongoDB
+
+Una vez preparados los datos, se procedió a diseñar la estructura de almacenamiento utilizando MongoDB, una base de datos NoSQL orientada a documentos.
+El modelado contempla la organización de la información en colecciones que permiten representar los diferentes elementos del mercado inmobiliario.
+Entre las colecciones base consideradas se encuentran:
+
+propiedades
+vendedores
+ubicaciones
+
+Adicionalmente, durante el diseño del proyecto se contemplaron otras colecciones orientadas a ampliar las capacidades de almacenamiento y análisis:
+
+caracteristicas
+amenidades
+historial_scraping
+estadisticas_mercado
 alertas_oportunidades
 
-Para ello, se propone una solución de análisis de datos que centraliza en MongoDB los anuncios de propiedades en venta en Costa Rica 
-y permite obtener información para la toma de decisiones. La solución sigue el flujo definido por el curso:
+Estas últimas forman parte de la propuesta de modelado y no necesariamente representan colecciones implementadas en su totalidad.
 
-1. Carga: importación a MongoDB del conjunto de datos de 8 585 propiedades, obtenido mediante scraping. 
-2. Preparación: limpieza de datos (valores faltantes, nombres de provincia inconsistentes, precios atípicos y conversión de amenidades a arreglo). 
-3. Modelado: separación de la información en colecciones base (propiedades, ubicaciones y vendedores)
+4. Análisis y visualización de datos
 
-Arquitectura de la base de datos
-La arquitectura propuesta para el desarrollo del proyecto se fundamenta en un proceso de tipo ETL (Extract, Transform and Load), 
-orientado al análisis de datos, y en esta ocasión al mercado inmobiliario mediante tecnologías de procesamiento de datos 
-y bases de datos NoSQL. El flujo de trabajo inicia con la extracción automatizada de información desde el sitio web Encuentra24 
-utilizando técnicas de web scraping desarrolladas en Python.  
+Con la información almacenada en MongoDB, se desarrollan consultas y operaciones de agregación para responder preguntas relacionadas con el comportamiento del 
+mercado inmobiliario.
+El análisis busca identificar patrones de precios, distribuciones geográficas y características de las propiedades que permitan generar información relevante para la toma de 
+decisiones.
+Asimismo, se contempla la utilización de visualizaciones que faciliten la interpretación y comunicación de los resultados obtenidos.
 
-Durante el siguiente paso, se aplican un EDA (Exploratory Data Analysis) 
-donde realizamos un análisis a los datos extraídos en búsqueda de entender mejor los datos, realizar limpieza, 
-crear estructura para futuros análisis, así como eliminación de ruido. 
+3. Arquitectura de la base de datos
 
-Continuando con el proceso, una vez depurados los datos, con un nuevo archivo el cual será la fuente de datos con un formato “.csv”, 
-podremos proceder a crear la estructura de nuestra base de datos, donde guardaremos los datos en colecciones, las cuales almacenarán campos con datos numéricos, 
-cadenas de texto y mixtos. Las colecciones se segmentarán según los objetivos e indicadores que buscamos responder para este proyecto.  
+La arquitectura del proyecto se fundamenta en un proceso de tipo ETL (Extract, Transform and Load), orientado a integrar diferentes tecnologías para 
+el procesamiento, almacenamiento y análisis de información inmobiliaria.
+El flujo de trabajo comprende las siguientes etapas:
 
-Finalmente, una vez la base de datos este establecida con una lógica sólida y validada, 
-podremos empezar el análisis de datos aprovechando los mecanismos que disponemos de MongoDB, las cuales usaremos para responder los indicadores claves del proyecto y, 
-encontrar cuáles visualizaciones se adaptan mejor a los datos para crear reportes relevantes para no solo darle valor a los datos, sino poder comunicar con ellos también. 
+Extracción (Extract)
 
-Fuentes de datos:
-La fuente de datos fue el sitio encuentra24.com, específicamente usando los filtros: 
+El proceso inicia con la obtención de información desde la plataforma Encuentra24, utilizando técnicas de web scraping desarrolladas en Python.
+Los datos recopilados se almacenaron inicialmente en archivos CSV, permitiendo conservar una estructura intermedia para su posterior procesamiento.
+Transformación (Transform)
+Durante esta etapa se aplicaron procedimientos de análisis exploratorio de datos (EDA), limpieza y transformación de la información.
+El objetivo fue comprender las características del conjunto de datos, identificar inconsistencias, reducir el ruido y establecer una estructura adecuada para su almacenamiento.
+Como resultado, se generó un conjunto de datos procesado en formato CSV, utilizado como fuente para la carga en MongoDB.
 
-Inicio > Bienes Raices > Venta > Casas
+Carga (Load)
+
+Una vez depurada la información, se procedió a su almacenamiento en MongoDB, utilizando colecciones de documentos capaces de gestionar diferentes tipos de datos, 
+incluyendo valores numéricos, cadenas de texto y arreglos.
+La organización de las colecciones responde a los objetivos del proyecto y a los indicadores que se buscan analizar.
+
+Análisis de información
+
+Finalmente, con la base de datos estructurada, se aprovechan las funcionalidades de MongoDB, particularmente las consultas y los pipelines de agregación, 
+para explorar los datos y obtener indicadores relevantes.
+
+Esta etapa permite transformar los registros almacenados en información que pueda interpretarse y comunicarse mediante reportes y visualizaciones.
+
+4. Fuente de datos
+
+La fuente de información utilizada para el desarrollo del proyecto fue la plataforma inmobiliaria Encuentra24.
+La recopilación se enfocó en anuncios de casas en venta en Costa Rica, utilizando la siguiente categoría de navegación:
+
+Inicio > Bienes Raíces > Venta > Casas
+
+El conjunto de trabajo comprendió 8 585 registros de propiedades, utilizados para desarrollar las actividades académicas de procesamiento, almacenamiento y análisis de datos.
+
+5. Consideraciones sobre el uso de los datos
+
+Este proyecto fue desarrollado exclusivamente con fines académicos, como parte de las actividades de aprendizaje relacionadas con bases de datos NoSQL y análisis de información.
+Se reconoce que los datos originales provienen de Encuentra24 y que su utilización debe respetar los términos y condiciones establecidos por la plataforma.
+Por este motivo, el conjunto de datos original no se encuentra disponible para descarga en este repositorio.
+Asimismo, la publicación del código y la documentación no constituye una autorización para realizar nuevas extracciones de información.
+
+Cualquier persona interesada en reproducir procedimientos de extracción deberá consultar previamente las políticas vigentes de Encuentra24 y obtener la autorización correspondiente.
+
+Para conocer las consideraciones relacionadas con la procedencia de los datos y las restricciones de utilización, consulte el archivo DISCLAIMER.md.
