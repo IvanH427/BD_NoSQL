@@ -1,4 +1,4 @@
-Propiedades
+Propiedades | Ejemplo de estructura al realizar la importación de Propiedad (colección con todos los datos para construir las colecciones a partir del dataset original)
 {
     "_id": ObjectId(),
     "titulo": "Casa moderna en Escazú",
@@ -19,15 +19,34 @@ Propiedades
     "fecha": "14/09/2026",
 }
 -------------------------------------------------------------------------
-Localizacion
+db.Propiedades.aggregate([
 {
-    "_id": ObjectId(),
-    "provincia": "San José",
-    "ubicacion": "Escazú",
-    "cantidad_propiedades": 532
+    $group: {
+        _id: {
+            provincia: "$provincia",
+            ubicacion: "$ubicacion"
+        },
+
+        cantidad_propiedades: {
+            $sum: 1
+        }
+    }
+},
+{
+    $project: {
+        _id: 0,
+        provincia: "$_id.provincia",
+        ubicacion: "$_id.ubicacion",
+        cantidad_propiedades: 1
+    }
+},
+{
+    $out: "Localizacion"
 }
+]);
+
 -------------------------------------------------------------------------
-Vendedores
+Vendedores | Ejemplo de estructura al realizar la importación de Vendedores 
 {
     "_id": ObjectId(),
     "nombre_contacto": "Juan Pérez",
@@ -252,28 +271,3 @@ db.Propiedades.aggregate([
 }
 ]);
 -------------------------------------------------------------------------
-db.Propiedades.aggregate([
-{
-    $group: {
-        _id: {
-            provincia: "$provincia",
-            ubicacion: "$ubicacion"
-        },
-
-        cantidad_propiedades: {
-            $sum: 1
-        }
-    }
-},
-{
-    $project: {
-        _id: 0,
-        provincia: "$_id.provincia",
-        ubicacion: "$_id.ubicacion",
-        cantidad_propiedades: 1
-    }
-},
-{
-    $out: "Localizacion"
-}
-]);
