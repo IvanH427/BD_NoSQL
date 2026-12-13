@@ -24,7 +24,13 @@ Desarrollar una solución de análisis de datos que transforme información inmo
 
 ## Organización del repositorio
 
-- **Introducción:** contexto académico, descripción del proceso y arquitectura del proyecto.
+- **Introducción:**  contexto académico, metodología y arquitectura del proyecto.
+- **Datos utilizados:** descripción de la fuente de datos y sus características.
+- **Estructura de base de datos:** documentación del diseño y organización de las colecciones en MongoDB.
+- **Transformación_datos_inm.ipynb:** exploración, limpieza y transformación de los datos utilizando Python.
+- **Análisis_datos_almancenados_mongodb.ipynb:** análisis de los datos almacenados en MongoDB.
+consultas_indices_pipelines.js: consultas, índices y pipelines de agregación de MongoDB.
+- **SC-609 PROYECTO FINAL_v2.pdf:** documento académico del proyecto final.
 - **Notebooks (`.ipynb`):** procedimientos de preparación y análisis.
 - **Scripts (`.js`):** consultas, índices y pipelines de MongoDB.
 - **[DISCLAIMER.md](DISCLAIMER.md):** aviso sobre procedencia, condiciones y restricciones de uso de los datos.
